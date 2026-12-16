@@ -7,7 +7,7 @@
 name: bucketdesk-community
 
 x-app: &app
-    image: public.ecr.aws/k0h2k1y4/bucketdesk/app@sha256:b349eb766beec8007ca2b7475a27f5e112db5ef9e2955446a44d6a208a0cac3e
+    image: public.ecr.aws/k0h2k1y4/bucketdesk/app@sha256:64b1f954899a3430b7d7d99a30de7084740516763791f3756680651a612c37cf
     env_file:
         - path: .env
           required: false
@@ -34,7 +34,7 @@ x-app: &app
     environment: &env
         SELF_HOSTED: 'true'
         SELF_HOSTED_LICENCE: ${SELF_HOSTED_LICENCE:-}
-        BUCKETDESK_VERSION: 20261215-4241db8a
+        BUCKETDESK_VERSION: 20261216-05184eb8
         APP_NAME: BucketDesk
         APP_ENV: production
         APP_DEBUG: 'false'
