@@ -14,6 +14,45 @@ Open **http://localhost:8080** and create your account. That is the whole instal
 
 ---
 
+## Ask your agent to set it up
+
+Use Claude Code, Codex, Cursor or another coding agent that can run commands on your computer? Paste
+this in and it does the install for you. It asks before it changes anything in AWS.
+
+```text
+Set up BucketDesk Community Edition on this computer for me.
+Repository: https://github.com/da3ferg/bucketdesk-community
+
+Read README.md in that repository first and follow it. Then:
+
+1. Check that Docker and Docker Compose are installed and running. If not, tell me what to install and stop.
+2. Clone the repository, or use the copy I already have. Keep any .env file and Docker volumes that exist.
+3. If port 8080 or 8025 is taken, set BUCKETDESK_PORT or MAILPIT_PORT in .env to a free port.
+4. Run "docker compose up -d" and wait until "docker compose ps" shows web as healthy. If it does not
+   get there, read "docker compose logs web" and fix the cause.
+5. Give me the app address and the inbox address. I will create the account and confirm the email myself.
+
+Then ask me if you should set up AWS access. Before you do it:
+- Show me the AWS account and region you would use, and wait for my yes.
+- Tell me what aws-access.yaml creates: IAM roles and users, access keys, and two Secrets Manager
+  secrets, which AWS bills at about $0.80 a month in total.
+
+If I say yes:
+6. Create the stack from the repository folder, in the region I approved:
+   aws cloudformation deploy --stack-name bucketdesk-access --template-file aws-access.yaml --capabilities CAPABILITY_NAMED_IAM --region <region>
+7. Read the stack outputs. Run the CredentialsFileCommand value in the repository folder. Never print,
+   copy or commit the contents of the aws folder.
+8. Add AWS_CUSTOMER_ACCESS_PRINCIPAL_ARN (the PrincipalArn output) and AWS_DEFAULT_REGION (the stack
+   region) to .env, then run "docker compose up -d" again.
+9. Tell me to open Connections in BucketDesk, enter my bucket name and account ID, and approve the
+   read-only role in AWS. Leave that approval to me.
+
+Never run "docker compose down -v": it deletes the workspace. Finish with a short list of what you did
+and what is left for me.
+```
+
+Prefer to do it by hand? Follow the quick start below.
+
 ## Quick start
 
 **You need:** Docker with Docker Compose (Docker Desktop on macOS or Windows, Docker Engine on Linux),
